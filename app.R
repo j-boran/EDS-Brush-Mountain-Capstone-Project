@@ -67,24 +67,16 @@ ui <- fluidPage(
   ),
   tabsetPanel(
     id = "active_tab",
-    tabPanel(
-      "Home Page",
-      h2("Jackson Boran EDS Capstone Project Fall 2026"),
-      p("This project is a web application used to visualize watershed sensor data from the water stream on the Brush Mountain Hiking trail in Blacksburg Virginia.
-         This app was made in collaboration with Professor JP Gannon at the university of Virginia Tech.  It was created for educational and personal use.
-        "),
-      p("The Brush Moutnain Capstone Project takes data downloaded from the stored hydrovu server, then transforms it into an
-         interactive user interface that will allow visualizations and statistics of
-         the collected data. The dataframe used in this app has been generated through the code Hourly Aggregator Mark 2.r.  
-        The application allows the user to generate line graphs or scatterplots using data inputs of their choice."),
-      p("Brush Mountain is a hiking trail in Blacksburg Virginia located at approximately 37°19′14″N 80°18′40″W
-      It serves as a protected area of wilderness, acting as a biking and recreational trail for use."),
-      imageOutput("Brush_Mountain")
-    ),
-    tabPanel(
+        tabPanel(
       "Line Plot",
-      selectInput("column", "Select a column:", numeric_choices,
-                  multiple = TRUE, selected = default_column),
+      selectizeInput(
+        "column",
+        "Select up to 4 columns:",
+        choices = numeric_choices,
+        multiple = TRUE,
+        selected = default_column,
+        options = list(maxItems = 4)
+      ),
       p("Drag across the plot to zoom; double-click the plot or use Reset zoom to restore all dates."),
       plotOutput("plot", brush = brushOpts(id = "pBrush", resetOnNew = TRUE),
                  dblclick = "pDblclick", width = "100%", height = "800px"),
@@ -107,6 +99,20 @@ ui <- fluidPage(
       plotOutput("PlotPage3"),
       downloadButton("download_scatter_plot", "Download scatter plot PNG"),
       verbatimTextOutput("fit_summary")
+    ),
+    tabPanel(
+      "Info",
+      h2("Jackson Boran EDS Capstone Project Fall 2026"),
+      p("This project is a web application used to visualize watershed sensor data from the water stream on the Brush Mountain Hiking trail in Blacksburg Virginia.
+         This app was made in collaboration with Professor JP Gannon at the university of Virginia Tech.  It was created for educational and personal use.
+        "),
+      p("The Brush Moutnain Capstone Project takes data downloaded from the stored hydrovu server, then transforms it into an
+         interactive user interface that will allow visualizations and statistics of
+         the collected data. The dataframe used in this app has been generated through the code Hourly Aggregator Mark 2.r.  
+        The application allows the user to generate line graphs or scatterplots using data inputs of their choice."),
+      p("Brush Mountain is a hiking trail in Blacksburg Virginia located at approximately 37°19′14″N 80°18′40″W
+      It serves as a protected area of wilderness, acting as a biking and recreational trail for use."),
+      imageOutput("Brush_Mountain")
     )
   )
 )
